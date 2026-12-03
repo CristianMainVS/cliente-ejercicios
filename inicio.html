@@ -4,13 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cliente - DAW</title>
+
 </head>
 <body>
     <header>
         
     </header>   
     <main>
+        <script src="./ut4.js"></script>
+            <p id="mensaje"> Hola! este es el texto original</p> 
+            <button id="cambiarTexto">Cambiar texto</button> 
+            <button id="cambiarFondo">Click para cambiar el fondo!</button>
+            <input type="text" id="escribir" placeholder="Escribe...">
+            <p id="parrafo"></p>
 
+            <h3>Actividad 2 UT5</h3>
+            <ul>
+                <li><button id="one">Boton 1</button></li>
+                <li><button id="two">Boton 2</button></li>
+                <li><button id="three">Boton 3</button></li>
+            </ul>
+
+            <h3>Actividad 3 y 4 UT5</h3>
+            
+            <form id="formulario">
+                <input type="text"  id="nombreO"  placeholder="Nombre..." required>
+                <input type="text"  id="mail"  placeholder="Correo...">
+                <button>Enviar</button>    
+            </form>
+            <p id="mostrarForm"></p>
+
+            
+            
+
+            <script>
+                /*const p = document.getElementById("mensaje");
+                document.getElementById("cambiarTexto").addEventListener("click", () => {
+                    p.textContent = "Texto cambiado!";
+                });
+
+                const array = [];
+                    const texto = prompt("Introduce los numeros separados por , : ");
+
+                    for (const parte of texto.split(",")) {
+                    array.push(Number(parte));
+                    }
+                    
+                console.log("Lista de números:", array);
+                */
+
+
+
+                // UT 5 EJERCICIOS
+
+                //Actividad 1
+
+                document.getElementById("cambiarFondo").onclick = function(){
+                    document.body.style.backgroundColor = "purple";
+                }
+
+                const text = document.getElementById("escribir");
+                const p = document.getElementById("parrafo");
+
+                text.addEventListener("input", () => {
+                    p.textContent = text.value;
+                });
+                
+                
+                window.addEventListener("load", () => {
+                    console.log("Alto! estas entrado a la pagina")
+                });
+
+
+                // Actividad 2
+
+                document.getElementById("one").addEventListener("click", () => {
+                    console.log("Este es el primer boton");
+                });
+                 document.getElementById("two").addEventListener("click", () => {
+                    console.log("Este es el segundo boton");
+                });
+                 document.getElementById("three").addEventListener("click", () => {
+                    console.log("Este es el tercer boton");
+                });
+
+
+                function boton1 (){
+                    console.log("Primer boton con funciones");
+                }
+
+                function boton2 (){
+                    console.log("Segundo boton con funciones");
+                }
+
+                function boton3 (){
+                    console.log("Tercer boton con funciones");
+                }
+
+
+                document.getElementById("one").addEventListener("click", boton1);
+                document.getElementById("two").addEventListener("click", boton2);
+                document.getElementById("three").addEventListener("click", boton3);
+                
+
+                // Actividad 3
+
+                const form = document.getElementById("formulario");
+
+                form.addEventListener("submit", (event) => {
+                   event.preventDefault ();
+                 
+
+                    const patronMail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                    const correo = document.getElementById("mail").value;
+
+
+                       /* if (!patronMail.test(correo)){
+                            alert("Correo electronico no válido!");
+                            return;
+                        */    
+
+                // Actividad 4
+                
+                try {
+                    // Intentamos validar el correo; si alguna comprobación falla, se lanza un error
+                    
+                    //Este if controla que en la caja de correo haya texto, si falla lanza un error con el throw y salta al catch directo
+                    if (!correo){
+                        throw new Error ('El correo esta vacio.');  
+                    }
+
+                    // Este if controla que siga las reglas del patronMail, si falla lanza un error con el throw y salta al catch directo
+                    if (!patronMail.test(correo)){
+                        throw new Error ('Correo no valido');  
+                    }
+                    //Si no se ha lanzado ningún error, se muestra el mensaje de éxito en la página
+                    document.getElementById("mostrarForm").textContent = "Formulario enviado"; 
+
+
+                    // Recibe el error lanzado (error) por el throw y error.message contiene el texto del mensaje
+                } catch (error) {
+
+                    // Si salta algun error lo escribe por consola
+                    console.error("Error detectado en el correo:",error.message);        
+                    // Avisa al usuario con una ventana emergente que muestra el motivo del error
+                    alert(error.message);                                               
+
+                    // Muestra también el mensaje de error en la página, debajo del formulario
+                    document.getElementById("mostrarForm").textContent = error.message; 
+                }
+
+
+
+
+                }
+
+                //document.getElementById("mostrarForm").textContent = "Formulario Enviado !";
+                );
+
+                
+                
+
+                
+
+                
+
+
+
+
+            </script>
     </main>
     <footer>
         
